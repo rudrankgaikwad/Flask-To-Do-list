@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List - Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #0066cc; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .done { text-decoration: line-through; color: #777; }
+        .actions { display: flex; gap: 6px; }
+    </style>
+</head>
+<body>
+    <h1>My To-Do List</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/add">Add Task</a>
+        <a href="/about">About</a>
+    </nav>
+    <hr>
+
+    <h2>Your Tasks ({{ tasks|length }})</h2>
+    {% if tasks %}
+        <table>
+            <tr>
+                <th>Task</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            {% for task in tasks %}
+            <tr>
+                <td class="{% if task.done %}done{% endif %}">{{ task.title }}</td>
+                <td>{{ task.priority }}</td>
+                <td>{% if task.done %}Completed{% else %}Pending{% endif %}</td>
+                <td>
+                    <div class="actions">
+                        <form method="POST" action="/toggle/{{ task.id }}">
+                            <button type="submit">{% if task.done %}Undo{% else %}Done{% endif %}</button>
+                        </form>
+                        <form method="POST" action="/delete/{{ task.id }}">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No tasks added yet. <a href="/add">Add your first task!</a></p>
+    {% endif %}
+</body>
+</html>

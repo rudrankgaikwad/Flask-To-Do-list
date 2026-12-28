@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if is_about %}About{% else %}Task Added{% endif %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #0066cc; }
+        .box { background: #f0f8ff; padding: 15px; border-left: 4px solid #0066cc; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>{% if is_about %}About This Project{% else %}Task Added Successfully!{% endif %}</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/add">Add Task</a>
+        <a href="/about">About</a>
+    </nav>
+    <hr>
+
+    {% if is_about %}
+        <div class="box">
+            <p>This is a beginner-friendly <strong>Flask To-Do List</strong> mini project.</p>
+            <p>It demonstrates Flask routes, GET and POST requests, Jinja2 HTML templates, and basic input validation.</p>
+        </div>
+    {% else %}
+        <div class="box">
+            <p><strong>Task ID:</strong> {{ task.id }}</p>
+            <p><strong>Title:</strong> {{ task.title }}</p>
+            <p><strong>Priority:</strong> {{ task.priority }}</p>
+            <p><strong>Status:</strong> Pending</p>
+        </div>
+        <p><a href="/">View All Tasks</a> | <a href="/add">Add Another Task</a></p>
+    {% endif %}
+</body>
+</html>
